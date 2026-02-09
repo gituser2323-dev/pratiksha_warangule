@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ----------------------------- */
+/* Utilities */
+/* ----------------------------- */
+html, body {
+  overflow-x: hidden;
+  /* scroll-behavior: auto; */
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid hsl(var(--border));
+  }
+
+  .premium-shadow {
+    box-shadow:
+      0 1px 0 hsl(var(--border)),
+      0 20px 60px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* ----------------------------- */
+/* Design System */
+/* ----------------------------- */
+@layer base {
+:root {
+  --background: 200 25% 6%;
+  --foreground: 200 18% 95%;
+
+  --card: 200 20% 9%;
+  --card-foreground: 200 18% 93%;
+
+  --popover: 200 20% 9%;
+  --popover-foreground: 200 18% 93%;
+
+  --primary: 190 85% 50%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 200 15% 13%;
+  --secondary-foreground: 200 12% 72%;
+
+  --muted: 200 15% 13%;
+  --muted-foreground: 200 10% 58%;
+
+  --accent: 190 85% 50%;
+  --accent-foreground: 0 0% 100%;
+
+  --border: 200 15% 16%;
+  --input: 200 15% 16%;
+  --ring: 190 85% 50%;
+
+  --radius: 0.6rem;
+}
+
+
+
+  * {
+    @apply border-border;
+  }
+
+
+body {
+  @apply bg-background text-foreground;
+  cursor: default;
+}
+.glass-soft {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: radial-gradient(
+      circle at 50% -20%,
+      hsl(var(--primary) / 0.08),
+      transparent 60%
+    );
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ----------------------------- */
+/* Premium Scrollbar */
+/* ----------------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.6);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
+
+/* ----------------------------- */
+/* Selection */
+/* ----------------------------- */
+::selection {
+  background: hsl(var(--primary) / 0.3);
+  color: hsl(var(--foreground));
+}
